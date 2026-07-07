@@ -1,27 +1,18 @@
-import { Layout } from 'antd'
 import styled from 'styled-components'
 
-export const PageLayout = styled(Layout)`
+export const PageLayout = styled.div`
+  display: grid;
+  grid-template-columns: 256px 1fr;
   min-height: 100vh;
-  background: #f9f9ff;
-
-  @media (max-width: 800px) {
-    display: block;
-  }
 `
 
-export const ContentLayout = styled(Layout)`
-  min-width: 0;
-  background: #f9f9ff;
+export const ContentLayout = styled.main`
+  background: #f3f6fb;
+  padding: 24px;
 `
 
-export const MainContent = styled(Layout.Content)`
-  display: flex;
-  justify-content: center;
-  padding: 32px;
-  background: #f9f9ff;
-
-  @media (max-width: 800px) {
-    padding: 24px 16px;
-  }
+export const MainContent = styled.section`
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
 `

@@ -1,8 +1,8 @@
-import type { EquipmentDetailSummary } from '../../types/equipment'
+import type { DetailSummaryCardItem } from '../../../../shared/components/DetailSummaryCards'
 import { Description, Grid, Label, SummaryCard, Value } from './styles'
 
 interface DetailSummaryCardsProps {
-  summaries: EquipmentDetailSummary[]
+  summaries: DetailSummaryCardItem[]
 }
 
 export function DetailSummaryCards({ summaries }: DetailSummaryCardsProps) {

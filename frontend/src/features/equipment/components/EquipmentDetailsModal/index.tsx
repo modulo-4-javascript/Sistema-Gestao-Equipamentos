@@ -6,7 +6,7 @@ import {
   getEquipmentTypeLabel,
   type Equipment,
 } from '../../types/equipment'
-import { StatusBadge } from '../StatusBadge'
+import { EquipmentStatusBadge } from '../StatusBadge'
 import {
   Code,
   DetailItem,
@@ -63,7 +63,7 @@ export function EquipmentDetailsModal({
             <TitleGroup>
               <Title>{equipment.name}</Title>
               <Code>{equipment.code}</Code>
-              <StatusBadge status={equipment.status} />
+              <EquipmentStatusBadge status={equipment.status} />
             </TitleGroup>
           </Header>
 

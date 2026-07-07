@@ -1,10 +1,12 @@
+import { StatusPill } from '../../../../shared/components/StatusPill'
 import { getEquipmentStatusLabel, type EquipmentStatus } from '../../types/equipment'
-import { StatusTag } from './styles'
 
-interface StatusBadgeProps {
+interface EquipmentStatusBadgeProps {
   status: EquipmentStatus
 }
 
-export function StatusBadge({ status }: StatusBadgeProps) {
-  return <StatusTag $status={status}>{getEquipmentStatusLabel(status)}</StatusTag>
+export function EquipmentStatusBadge({ status }: EquipmentStatusBadgeProps) {
+  const tone = status === 'AVAILABLE' ? 'success' : status === 'IN_MAINTENANCE' ? 'info' : 'muted'
+
+  return <StatusPill label={getEquipmentStatusLabel(status)} tone={tone} />
 }

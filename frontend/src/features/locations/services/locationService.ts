@@ -5,14 +5,13 @@ import type {
   GetLocationListParams,
   LocationDetails,
   LocationEquipment,
-  LocationHistoryItem,
   LocationSummaryResponse,
   PaginatedResult,
   UpdateLocationPayload,
   UpdateLocationStatusPayload,
 } from '../types/location'
 
-// AULA 08: service semipronto para os alunos completarem usando equipmentService como modelo.
+// Este service centraliza as chamadas da feature de Localizações para a API.
 export const locationService = {
   async getLocationList(
     params: GetLocationListParams = {},
@@ -80,24 +79,6 @@ export const locationService = {
   ): Promise<PaginatedResult<LocationEquipment>> {
     const response = await axiosApi.get<PaginatedResult<LocationEquipment>>(
       `/locations/${locationId}/equipment`,
-      {
-        params: {
-          page: 1,
-          pageSize: 10,
-          ...params,
-        },
-      },
-    )
-
-    return response.data
-  },
-
-  async getLocationHistory(
-    locationId: string,
-    params: { page?: number; pageSize?: number } = {},
-  ): Promise<PaginatedResult<LocationHistoryItem>> {
-    const response = await axiosApi.get<PaginatedResult<LocationHistoryItem>>(
-      `/locations/${locationId}/equipment-history`,
       {
         params: {
           page: 1,

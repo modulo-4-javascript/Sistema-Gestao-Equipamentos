@@ -1,9 +1,9 @@
-import AutorenewOutlined from '@mui/icons-material/AutorenewOutlined'
 import ComputerOutlined from '@mui/icons-material/ComputerOutlined'
-import DeleteOutlineOutlined from '@mui/icons-material/DeleteOutlineOutlined'
-import EditOutlined from '@mui/icons-material/EditOutlined'
 import MoreHorizOutlined from '@mui/icons-material/MoreHorizOutlined'
 import VisibilityOutlined from '@mui/icons-material/VisibilityOutlined'
+import EditOutlined from '@mui/icons-material/EditOutlined'
+import AutorenewOutlined from '@mui/icons-material/AutorenewOutlined'
+import DeleteOutlineOutlined from '@mui/icons-material/DeleteOutlineOutlined'
 import { Dropdown } from 'antd'
 import type { TableProps } from 'antd'
 import { DataTable } from '../../../../shared/components/DataTable'
@@ -19,7 +19,7 @@ import {
   getEquipmentTypeLabel,
   type Equipment,
 } from '../../types/equipment'
-import { StatusBadge } from '../StatusBadge'
+import { EquipmentStatusBadge } from '../StatusBadge'
 
 interface EquipmentTableProps {
   equipments: Equipment[]
@@ -28,17 +28,16 @@ interface EquipmentTableProps {
   onChangeStatusEquipment: (equipment: Equipment) => void
   onEditEquipment: (equipment: Equipment) => void
   onRemoveEquipment: (equipment: Equipment) => void
-  onViewEquipment?: (equipment: Equipment) => void
+  onViewEquipment: (equipment: Equipment) => void
 }
 
 interface EquipmentTableActions {
   onChangeStatusEquipment: (equipment: Equipment) => void
   onEditEquipment: (equipment: Equipment) => void
   onRemoveEquipment: (equipment: Equipment) => void
-  onViewEquipment?: (equipment: Equipment) => void
+  onViewEquipment: (equipment: Equipment) => void
 }
 
-// As colunas dizem para o Ant Design como a tabela deve montar cada campo.
 function getColumns({
   onChangeStatusEquipment,
   onEditEquipment,
@@ -51,7 +50,6 @@ function getColumns({
       dataIndex: 'name',
       key: 'name',
       render: (_, equipment) => (
-        // Render customizado: em vez de mostrar só texto, criamos ícone + nome + ID.
         <ResourceCell>
           <ResourceIcon>
             <ComputerOutlined fontSize="small" />
@@ -70,39 +68,37 @@ function getColumns({
       render: (type: Equipment['type']) => getEquipmentTypeLabel(type),
     },
     {
-      title: 'Modelo',
-      dataIndex: 'model',
-      key: 'model',
-    },
-    {
-      title: 'Status',
-      dataIndex: 'status',
-      key: 'status',
-      render: (status: Equipment['status']) => <StatusBadge status={status} />,
-    },
-    {
       title: 'Localização',
       dataIndex: 'locationName',
-      key: 'location',
-      render: (_, equipment) => equipment.locationName ?? 'Sem localização',
+      key: 'locationName',
+      render: (locationName: Equipment['locationName']) =>
+        locationName ?? 'Sem localização',
     },
     {
-      title: 'Última Atualização',
+      title: 'Situação',
+      dataIndex: 'status',
+      key: 'status',
+      render: (status: Equipment['status']) => (
+        <EquipmentStatusBadge status={status} />
+      ),
+    },
+    {
+      title: 'Atualizado',
       dataIndex: 'updatedAt',
-      key: 'lastUpdate',
-      render: (updatedAt: Equipment['updatedAt']) => formatEquipmentDate(updatedAt),
+      key: 'updatedAt',
+      render: (updatedAt: Equipment['updatedAt']) =>
+        formatEquipmentDate(updatedAt),
     },
     {
       title: 'Ações',
       key: 'actions',
       align: 'right',
       render: (_, equipment) => (
-        // Menu de ações. Ainda está visual, mas já prepara a conversa sobre CRUD.
         <Dropdown
           trigger={['click']}
           menu={{
             onClick: ({ key }) => {
-              if (key === 'view' && onViewEquipment) {
+              if (key === 'view') {
                 onViewEquipment(equipment)
               }
 
@@ -119,15 +115,11 @@ function getColumns({
               }
             },
             items: [
-              ...(onViewEquipment
-                ? [
-                    {
-                      key: 'view',
-                      icon: <VisibilityOutlined fontSize="small" />,
-                      label: 'Visualizar',
-                    },
-                  ]
-                : []),
+              {
+                key: 'view',
+                icon: <VisibilityOutlined fontSize="small" />,
+                label: 'Ver detalhes',
+              },
               {
                 key: 'edit',
                 icon: <EditOutlined fontSize="small" />,
@@ -136,7 +128,7 @@ function getColumns({
               {
                 key: 'status',
                 icon: <AutorenewOutlined fontSize="small" />,
-                label: 'Alterar status',
+                label: 'Mudar status',
               },
               {
                 key: 'remove',

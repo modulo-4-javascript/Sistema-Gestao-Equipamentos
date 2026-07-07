@@ -1,5 +1,5 @@
+import { RemoveModal } from '../../../../shared/components/RemoveModal'
 import type { Equipment } from '../../types/equipment'
-import { Hint, Message, RemoveModal } from './styles'
 
 interface EquipmentRemoveModalProps {
   equipment?: Equipment
@@ -16,27 +16,19 @@ export function EquipmentRemoveModal({
   onCancel,
   onConfirm,
 }: EquipmentRemoveModalProps) {
-  const equipmentLabel = equipment ? `${equipment.name} ${equipment.model}` : 'este equipamento'
+  const equipmentLabel = equipment
+    ? [equipment.name, equipment.model].filter(Boolean).join(' ')
+    : 'este equipamento'
 
   return (
     <RemoveModal
-      centered
+      confirmLoading={confirmLoading}
+      hint="Essa ação não poderá ser desfeita."
+      message={`Deseja excluir "${equipmentLabel}"?`}
       open={open}
       title="Excluir equipamento"
-      okText="Excluir"
-      cancelText="Cancelar"
-      confirmLoading={confirmLoading}
-      okButtonProps={{ danger: true }}
-      width={440}
-      maskStyle={{
-        backdropFilter: 'blur(2px)',
-        background: 'rgb(0 0 0 / 45%)',
-      }}
       onCancel={onCancel}
-      onOk={onConfirm}
-    >
-      <Message>Deseja excluir "{equipmentLabel}"?</Message>
-      <Hint>Essa ação não poderá ser desfeita.</Hint>
-    </RemoveModal>
+      onConfirm={onConfirm}
+    />
   )
 }
